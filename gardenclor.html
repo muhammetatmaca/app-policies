@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik Politikası · Bahçe 3D</title>
+<meta name="description" content="Bahçe 3D (Paint Garden) mobil uygulamasının gizlilik politikası. Virelonsoft iletişim: muhammetatmaca79@gmail.com.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0F1115">
+<style>
+:root{
+  --ground:#0F1115; --surface:#171A20; --raised:#20242C; --ink:#ECEEF2; --muted:#A2A9B5;
+  --outline:#2C313B; --lead:#05060A;
+  --ruby:#C2463C; --gold:#E8B04A; --cobalt:#2463B8; --sky:#3F8FD8; --teal:#2C9BA8; --jade:#3FA37C; --violet:#8A55C9; --amber:#E27A3F;
+  --glow:rgba(255,236,200,.10);
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --ground:#E9EAEC; --surface:#F4F5F6; --raised:#FFFFFF; --ink:#15181D; --muted:#545B67; --outline:#CDD2D8; --lead:#1B1E24;
+    --glow:rgba(255,220,160,.25); --accent-ink:#9A6512;
+  }
+}
+:root[data-theme="light"]{
+  --ground:#E9EAEC; --surface:#F4F5F6; --raised:#FFFFFF; --ink:#15181D; --muted:#545B67; --outline:#CDD2D8; --lead:#1B1E24;
+  --glow:rgba(255,220,160,.25); --accent-ink:#9A6512;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit; text-decoration-color:var(--gold); text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+
+/* ---------- cam başlık ---------- */
+.hero{position:relative; overflow:hidden; isolation:isolate; border-bottom:1px solid var(--outline)}
+.hero svg.glass{position:absolute; inset:0; width:100%; height:100%; z-index:-2; opacity:.95}
+.hero::after{ /* camın ardındaki ışık, metni okunur kılan karartma */
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    radial-gradient(60% 80% at 78% 30%, var(--glow), transparent 70%),
+    linear-gradient(90deg, var(--ground) 0%, color-mix(in srgb, var(--ground) 88%, transparent) 38%, color-mix(in srgb, var(--ground) 20%, transparent) 75%, transparent 100%);
+}
+.hero-inner{max-width:var(--maxw); margin:0 auto; padding:28px 24px 72px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:64px}
+.brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+.brand .mark{width:40px; height:40px; border-radius:11px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 6px 22px rgba(0,0,0,.35)}
+.brand small{display:block; font-weight:400; color:var(--muted); font-size:13px; line-height:1.2}
+.lang{display:inline-flex; padding:4px; border-radius:999px; background:color-mix(in srgb, var(--surface) 85%, transparent); border:1px solid var(--outline); backdrop-filter:blur(8px)}
+.lang button{all:unset; cursor:pointer; padding:7px 14px; border-radius:999px; font-size:14px; font-weight:600; color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink); color:var(--ground)}
+.lang button:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.eyebrow{display:inline-flex; color:var(--accent-ink, var(--gold)); align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase}
+.eyebrow::before{content:""; width:22px; height:2px; background:currentColor; border-radius:2px}
+h1{font-size:clamp(40px, 7vw, 76px); line-height:1.02; margin:14px 0 18px; font-weight:800; letter-spacing:-.02em; max-width:12ch}
+.lede{font-size:clamp(17px, 2.2vw, 20px); color:var(--muted); max-width:52ch; margin:0}
+.meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:color-mix(in srgb, var(--surface) 82%, transparent); border:1px solid var(--outline); font-size:14px; backdrop-filter:blur(8px)}
+.chip i{width:8px; height:8px; border-radius:2px 2px 0 0; display:inline-block}
+
+/* ---------- özet camlar ---------- */
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+.panes{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:-40px 0 56px; position:relative}
+.pane{
+  position:relative; background:var(--surface); border:1px solid var(--outline);
+  border-radius:120px 120px 14px 14px / 90px 90px 14px 14px; padding:56px 18px 20px; text-align:center; overflow:hidden;
+  box-shadow:0 20px 40px -24px rgba(0,0,0,.5);
+}
+.pane::before{ /* camın rengi */
+  content:""; position:absolute; left:50%; top:16px; width:44px; height:52px; transform:translateX(-50%);
+  border-radius:22px 22px 6px 6px; background:var(--c); box-shadow:0 0 0 3px var(--lead), 0 0 28px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.pane b{display:block; margin-top:20px; font-size:16px; line-height:1.3}
+.pane span{display:block; color:var(--muted); font-size:14px; line-height:1.45; margin-top:6px}
+
+/* ---------- gövde ---------- */
+.layout{display:grid; grid-template-columns:240px 1fr; gap:48px; align-items:start; padding-bottom:40px}
+nav.toc{position:sticky; top:24px; font-size:14px}
+nav.toc p{margin:0 0 10px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600}
+nav.toc ol{list-style:none; margin:0; padding:0; counter-reset:t; border-left:1px solid var(--outline)}
+nav.toc li{counter-increment:t}
+nav.toc a{display:flex; gap:10px; padding:7px 12px; text-decoration:none; color:var(--muted); border-left:2px solid transparent; margin-left:-1px}
+nav.toc a::before{content:counter(t, decimal-leading-zero); font-variant-numeric:tabular-nums; opacity:.6}
+nav.toc a:hover, nav.toc a.on{color:var(--ink); border-left-color:var(--gold)}
+article section{scroll-margin-top:24px; padding:34px 0; border-top:1px solid var(--outline)}
+article section:first-child{border-top:0; padding-top:0}
+h2{font-size:clamp(24px, 3vw, 30px); line-height:1.2; margin:0 0 14px; letter-spacing:-.01em; display:flex; align-items:center; gap:14px}
+h2 .n{flex:none; width:34px; height:40px; border-radius:17px 17px 5px 5px; display:grid; place-items:center; font-size:15px; font-weight:700; color:#fff; background:var(--c, var(--cobalt)); box-shadow:0 0 0 2.5px var(--lead)}
+h3{font-size:18px; margin:22px 0 6px}
+p{margin:0 0 12px}
+ul.list{margin:8px 0 14px; padding:0; list-style:none}
+ul.list li{position:relative; padding-left:26px; margin:8px 0}
+ul.list li::before{content:""; position:absolute; left:4px; top:.55em; width:10px; height:12px; border-radius:5px 5px 2px 2px; background:var(--c, var(--gold)); box-shadow:0 0 0 2px var(--lead)}
+.note{background:var(--surface); border:1px solid var(--outline); border-radius:16px; padding:16px 18px; margin:16px 0; color:var(--muted); font-size:15.5px}
+.note strong{color:var(--ink)}
+table{width:100%; border-collapse:separate; border-spacing:0; margin:12px 0 6px; font-size:15px; background:var(--surface); border:1px solid var(--outline); border-radius:16px; overflow:hidden}
+th, td{text-align:left; padding:12px 14px; vertical-align:top; border-bottom:1px solid var(--outline)}
+th{font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; background:var(--raised)}
+tr:last-child td{border-bottom:0}
+td:nth-child(-n+2){font-weight:600; white-space:nowrap}
+.contact{
+  display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; margin:8px 0 0;
+  padding:26px; border-radius:22px; background:
+  linear-gradient(135deg, color-mix(in srgb, var(--cobalt) 26%, var(--surface)), color-mix(in srgb, var(--violet) 18%, var(--surface)));
+  border:1px solid var(--outline);
+}
+.contact b{font-size:20px; display:block}
+.contact span{color:var(--muted)}
+.btn{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; border-radius:14px; background:var(--ink); color:var(--ground); font-weight:700; text-decoration:none; white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+footer{border-top:1px solid var(--outline); padding:28px 24px 40px; text-align:center; color:var(--muted); font-size:14px}
+footer .strip{display:flex; justify-content:center; gap:6px; margin-bottom:14px}
+footer .strip i{width:18px; height:22px; border-radius:9px 9px 3px 3px; box-shadow:0 0 0 2px var(--lead)}
+
+html[lang="tr"] [data-l="en"], html[lang="en"] [data-l="tr"]{display:none !important}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr; gap:8px}
+  nav.toc{position:static; margin-bottom:12px}
+  nav.toc ol{display:flex; flex-wrap:wrap; gap:6px; border:0}
+  nav.toc a{border:1px solid var(--outline); border-radius:999px; padding:6px 12px; margin:0}
+  nav.toc a.on{border-color:var(--gold)}
+  .panes{grid-template-columns:repeat(2, 1fr)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .hero-inner{padding:20px 16px 64px}
+  .wrap{padding:0 16px}
+  .topbar{margin-bottom:44px}
+  .brand small{display:none}
+  .panes{gap:10px}
+  .pane{padding:52px 12px 16px}
+  .contact{grid-template-columns:1fr}
+  td:nth-child(-n+2){white-space:normal}
+  .hero svg.glass{opacity:.55}
+  .hero::after{background:linear-gradient(180deg, color-mix(in srgb, var(--ground) 70%, transparent), color-mix(in srgb, var(--ground) 88%, transparent))}
+}
+@media print{
+  .lang, nav.toc, .hero svg.glass{display:none}
+    body{background:#fff; color:#000}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- Cam zemin: kurşun derzli renkli parçalar -->
+  <svg class="glass" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <radialGradient id="sun" cx="78%" cy="32%" r="55%"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g stroke="#05060A" stroke-width="7" stroke-linejoin="round">
+      <polygon points="560,0 700,0 660,120 560,90" fill="#1E3F82"/>
+      <polygon points="700,0 860,0 820,110 660,120" fill="#2463B8"/>
+      <polygon points="860,0 1010,0 980,130 820,110" fill="#3F8FD8"/>
+      <polygon points="1010,0 1200,0 1200,150 980,130" fill="#1E3F82"/>
+      <polygon points="560,90 660,120 640,250 540,230" fill="#2C9BA8"/>
+      <polygon points="660,120 820,110 800,230 640,250" fill="#8A55C9"/>
+      <polygon points="820,110 980,130 950,260 800,230" fill="#C2463C"/>
+      <polygon points="980,130 1200,150 1200,300 950,260" fill="#2463B8"/>
+      <polygon points="540,230 640,250 620,380 520,370" fill="#1E3F82"/>
+      <polygon points="640,250 800,230 790,360 620,380" fill="#E8B04A"/>
+      <polygon points="800,230 950,260 940,390 790,360" fill="#E27A3F"/>
+      <polygon points="950,260 1200,300 1200,420 940,390" fill="#3FA37C"/>
+      <polygon points="520,370 620,380 600,520 500,520" fill="#2C9BA8"/>
+      <polygon points="620,380 790,360 780,520 600,520" fill="#2463B8"/>
+      <polygon points="790,360 940,390 930,520 780,520" fill="#8A55C9"/>
+      <polygon points="940,390 1200,420 1200,520 930,520" fill="#1E3F82"/>
+      <!-- lale motifi -->
+      <path d="M865 150 L905 210 L945 150 L985 210 L1020 165 L1012 260 L975 320 L835 320 L798 260 L790 165 L825 210 Z" fill="#C2463C"/>
+      <path d="M905 170 Q905 250 905 315 Q880 250 905 170 Z M905 170 Q930 250 905 315" fill="#E8B04A"/>
+      <path d="M902 320 L908 320 L908 470 L902 470 Z" fill="#3FA37C"/>
+      <path d="M900 440 Q820 420 790 360 Q860 360 900 430 Z" fill="#3FA37C"/>
+      <path d="M910 440 Q990 420 1020 360 Q950 360 910 430 Z" fill="#2E7F5E"/>
+      <path d="M0 0 H560 L540 230 L520 520 H0 Z" fill="#14171d" stroke="none"/>
+    </g>
+    <rect width="1200" height="520" fill="url(#sun)"/>
+    <rect width="1200" height="520" filter="url(#grain)"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="topbar">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" fill="#1E3F82"/>
+          <g stroke="#05060A" stroke-width="1.6"><path d="M0 14 L14 10 L22 0 M14 10 L18 24 L0 28 M18 24 L40 20 M22 0 L28 12 L40 8 M28 12 L18 24 M18 24 L22 40 M30 28 L40 30 M18 24 L30 28 L28 40" fill="none"/></g>
+          <path d="M13 12 L17 17 L20 11 L23 17 L27 12 L26 20 L23 25 L17 25 L14 20 Z" fill="#C2463C" stroke="#05060A" stroke-width="1.2"/>
+          <path d="M19.4 25 h1.2 v10 h-1.2 Z" fill="#3FA37C"/>
+        </svg>
+        <div>Bahçe 3D<small>Paint Garden · Virelonsoft</small></div>
+      </div>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-set="tr" aria-pressed="true">TR</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <span class="eyebrow"><span data-l="tr">Gizlilik Politikası</span><span data-l="en">Privacy Policy</span></span>
+    <h1><span data-l="tr">Bahçen renklenirken verin güvende.</span><span data-l="en">A colorful garden, with privacy in view.</span></h1>
+    <p class="lede">
+      <span data-l="tr">Bahçe 3D hesap istemez. Oyun ilerlemesi cihazında saklanır. Reklamlı sürümde reklam sağlayıcısı bazı cihaz ve reklam verilerini işleyebilir.</span>
+      <span data-l="en">Bahçe 3D needs no account. Gameplay progress stays on your device. In an ad-supported release, an ad provider may process certain device and advertising data.</span>
+    </p>
+    <div class="meta">
+      <span class="chip"><i style="background:var(--gold)"></i><span data-l="tr">Yürürlük: 30 Kasım 2026</span><span data-l="en">Effective: 30 November 2026</span></span>
+      <span class="chip"><i style="background:var(--sky)"></i>com.virelon.paintgarden</span>
+      <span class="chip"><i style="background:var(--jade)"></i>Android</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="panes" aria-label="Özet / Summary">
+    <div class="pane" style="--c:var(--jade)"><b data-l="tr">Hesap yok</b><b data-l="en">No account</b><span data-l="tr">Ad, e-posta veya şifre istemeyiz.</span><span data-l="en">We never ask for a name, email or password.</span></div>
+    <div class="pane" style="--c:var(--sky)"><b data-l="tr">Yerel kayıt</b><b data-l="en">Local saves</b><span data-l="tr">Oyun ilerlemesi uygulamanın cihaz depolamasında tutulur.</span><span data-l="en">Game progress is kept in the app’s on-device storage.</span></div>
+    <div class="pane" style="--c:var(--gold)"><b data-l="tr">Reklam destekli</b><b data-l="en">Ad-supported</b><span data-l="tr">Reklam sağlayıcısı ve olası veri kullanımı aşağıda açıklanır.</span><span data-l="en">See below for the planned provider and possible data use.</span></div>
+    <div class="pane" style="--c:var(--ruby)"><b data-l="tr">İsteğe bağlı</b><b data-l="en">Your choice</b><span data-l="tr">Bildirim ve galeri özelliklerini sen açarsın.</span><span data-l="en">You choose whether to enable reminders or save to Photos.</span></div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="İçindekiler / Contents">
+      <p data-l="tr">İçindekiler</p><p data-l="en">Contents</p>
+      <ol>
+        <li><a href="#kim"><span data-l="tr">Biz kimiz</span><span data-l="en">Who we are</span></a></li>
+        <li><a href="#cihaz"><span data-l="tr">Cihazda tutulanlar</span><span data-l="en">Stored on your device</span></a></li>
+        <li><a href="#reklam"><span data-l="tr">Reklamlar</span><span data-l="en">Advertising</span></a></li>
+        <li><a href="#izin"><span data-l="tr">İzinler</span><span data-l="en">Permissions</span></a></li>
+        <li><a href="#paylasim"><span data-l="tr">Paylaşım ve aktarım</span><span data-l="en">Sharing and transfers</span></a></li>
+        <li><a href="#cocuk"><span data-l="tr">Çocuklar</span><span data-l="en">Children</span></a></li>
+        <li><a href="#haklar"><span data-l="tr">Hakların</span><span data-l="en">Your rights</span></a></li>
+        <li><a href="#guvenlik"><span data-l="tr">Güvenlik ve saklama</span><span data-l="en">Security and retention</span></a></li>
+        <li><a href="#degisiklik"><span data-l="tr">Değişiklikler</span><span data-l="en">Changes</span></a></li>
+        <li><a href="#iletisim"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="kim" style="--c:var(--cobalt)">
+        <h2><span class="n">1</span><span data-l="tr">Biz kimiz</span><span data-l="en">Who we are</span></h2>
+        <p data-l="tr"><strong>Bahçe 3D (Paint Garden)</strong> (paket adı <code>com.virelon.paintgarden</code>), <strong>Virelonsoft</strong> tarafından geliştirilen ve yayımlanan bir mobil boyama oyunudur. Bu politika uygulamanın kendisini açıklar; Google Play, Android işletim sistemi, e-posta sağlayıcısı ve seçtiğin diğer uygulamaların kendi veri uygulamaları bu kapsamda değildir. Gizlilik talepleri için bu sayfanın sonundaki e-posta adresini kullanabilirsin.</p>
+        <p data-l="en"><strong>Bahçe 3D (Paint Garden)</strong> (package <code>com.virelon.paintgarden</code>) is a mobile coloring game developed and published by <strong>Virelonsoft</strong>. This policy describes the app itself; Google Play, Android, email providers and other apps you choose have their own data practices. Use the email address at the end of this page for privacy requests.</p>
+      </section>
+
+      <section id="cihaz" style="--c:var(--sky)">
+        <h2><span class="n">2</span><span data-l="tr">Cihazında tutulanlar</span><span data-l="en">What stays on your device</span></h2>
+        <p data-l="tr">Oyunun ilerlemeyi hatırlaması için aşağıdaki oyun verileri cihazındaki uygulamaya özel depolamada tutulur. Uygulama kodunda bunları Virelonsoft sunucusuna gönderen bir hesap, senkronizasyon veya analitik akışı bulunmaz:</p>
+        <p data-l="en">The app keeps the following gameplay data in its app-specific storage on your device so it can remember your progress. The app has no account, sync or analytics flow that sends these records to a Virelonsoft server:</p>
+        <ul class="list" style="--c:var(--sky)">
+          <li data-l="tr">Boyadığın bölümler, tamamladığın vitray ve bahçe eserleri, eser ilerlemesi</li>
+          <li data-l="en">Painted sections, completed stained-glass and garden works, and work progress</li>
+          <li data-l="tr">Oyun içi gün/seri bilgisi, son açtığın eser ve tanıtım adımlarının durumu</li>
+          <li data-l="en">In-game day/streak data, your last opened work, and onboarding status</li>
+          <li data-l="tr">Ses, müzik, titreşim, dil ve isteğe bağlı hatırlatma saati gibi ayarlar</li>
+          <li data-l="en">Settings such as sound, music, haptics, language and optional reminder time</li>
+          <li data-l="tr">Bu kayıtlar oyunun çalışması ve seçtiğin özelliklerin sunulması amacıyla kullanılır.</li>
+          <li data-l="en">These records are used to run the game and provide the features you choose.</li>
+        </ul>
+        <div class="note" data-l="tr"><strong>Silme:</strong> Ayarlar → “Tüm ilerlemeyi sıfırla” oyun ilerlemesini sıfırlar. Uygulamayı kaldırmak, uygulamaya ait cihaz verilerini işletim sisteminin kurallarına göre kaldırır. Cihaz yedekleme ayarların, işletim sisteminin uygulama verilerini yedeklemesini veya yeni cihaza aktarmasını etkileyebilir.</div>
+        <div class="note" data-l="en"><strong>Deletion:</strong> Settings → “Reset all progress” resets gameplay progress. Uninstalling removes app data according to the operating system’s rules. Your device backup settings may affect whether the operating system backs up or transfers app data.</div>
+        <h3 data-l="tr">Kullanım amacı ve hukuki çerçeve</h3><h3 data-l="en">Purpose and legal basis</h3>
+        <p data-l="tr">Cihazdaki oyun kayıtları oyunu sürdürebilmek, ilerlemeni göstermek ve seçtiğin ayarları hatırlamak için kullanılır. Bildirim ve galeri özellikleri yalnızca sen etkinleştirdiğinde çalışır. Bize e-posta gönderirsen adresin ve mesajın talebini yanıtlamak ve gerekli yazışma kaydını tutmak için kullanılır. Uygulanabilir mevzuata göre işleme şartı; istediğin oyun işlevini sunma, senin açık tercihin/izin işlemin veya bize ilettiğin talebi yanıtlama olabilir.</p>
+        <p data-l="en">On-device gameplay records are used to continue the game, show your progress and remember your choices. Reminders and photo-library features run only when you enable them. If you email us, your address and message are used to answer your request and keep any necessary correspondence record. Depending on applicable law, processing may be based on providing a requested feature, your affirmative choice/permission, or responding to your inquiry.</p>
+      </section>
+
+      <section id="reklam" style="--c:var(--gold)">
+        <h2><span class="n">3</span><span data-l="tr">Reklamlar, reklam kimliği ve reklam sağlayıcısı</span><span data-l="en">Ads, advertising ID and ad provider</span></h2>
+        <div class="note" data-l="tr"><strong>Uygulamanın mevcut kod durumu:</strong> Şu an projede reklam SDK’sı entegre değil; bu nedenle mevcut derleme reklam göstermiyor. Reklamlar etkinleştirilen sürüm yayımlanmadan önce seçilen reklam sağlayıcısının adı, gizlilik politikası bağlantısı ve kesin veri kategorileri burada güncellenmelidir.</div>
+        <div class="note" data-l="en"><strong>Current app code:</strong> An ad SDK is not integrated in the project yet, so the current build does not display ads. Before releasing a version with ads enabled, this section must be updated with the selected provider’s name, privacy-policy link and exact data categories.</div>
+        <p data-l="tr">Reklam özelliği etkinleştirildiğinde uygulamada reklamlar gösterilebilir. Entegre edilecek reklam sağlayıcısı, reklam sunma ve ölçme, gösterim sıklığını sınırlama ve kötüye kullanımı önleme amaçlarıyla bazı verileri kendi sistemlerinde işleyebilir. Kullanılan SDK ve ayarlara bağlı olarak bunlar şunları içerebilir:</p>
+        <p data-l="en">When the advertising feature is enabled, ads may appear in the app. The integrated ad provider may process certain data on its systems to serve and measure ads, limit their frequency and prevent abuse. Depending on the SDK and its configuration, this may include:</p>
+        <ul class="list" style="--c:var(--gold)">
+          <li data-l="tr">Android Reklam Kimliği (mevcutsa ve cihaz ayarların izin veriyorsa) veya sıfırlanabilir reklam/uygulama tanımlayıcıları</li>
+          <li data-l="en">The Android Advertising ID, if available and allowed by your device settings, or resettable advertising/app identifiers</li>
+          <li data-l="tr">IP adresi ve yaklaşık bölge/ülke bilgisi; reklam isteği, gösterim, tıklama ve tanılama kayıtları</li>
+          <li data-l="en">IP address and approximate region/country; ad request, impression, click and diagnostic records</li>
+          <li data-l="tr">Cihaz ve uygulama sürümü gibi reklam sunumu ve güvenliği için gerekli teknik bilgiler</li>
+          <li data-l="en">Technical information such as device and app version needed for ad delivery and security</li>
+        </ul>
+        <p data-l="tr">Bu verilerin gerçekten hangilerinin işlendiği seçilecek sağlayıcıya ve yapılandırmaya bağlıdır; reklam sağlayıcısı verileri kendi gizlilik politikasına göre de kullanabilir ve veriler Türkiye dışındaki sistemlerde işlenebilir. Kişiselleştirilmiş reklam kullanılıp kullanılmayacağı sağlayıcı ve uygulama ayarlarıyla belirlenir. Android cihazındaki reklam/gizlilik ayarlarından reklam kimliğini sıfırlayabilir veya reklam kişiselleştirmesini yönetebilirsin. Reklam SDK’sı eklendiğinde bu sayfada sağlayıcı ve ilgili bağlantılar açıkça belirtilecektir.</p>
+        <p data-l="en">The exact data processed depends on the selected provider and configuration; the provider may also use data under its own privacy policy, and data may be processed outside Türkiye. Whether ads are personalized depends on the provider and app configuration. You can reset the advertising ID or manage ad personalization in your Android device’s ads/privacy settings. Once an ad SDK is added, this page will name the provider and link to its notices.</p>
+        <p data-l="tr">Bu sürümde uygulama içi satın alma özelliği bulunmaz. Google Play ve Android, mağaza veya işletim sistemi düzeyindeki kendi hizmetlerini ayrıca sunabilir.</p>
+        <p data-l="en">This version has no in-app purchase feature. Google Play and Android may separately provide their own store- or operating-system-level services.</p>
+      </section>
+
+      <section id="izin" style="--c:var(--teal)">
+        <h2><span class="n">4</span><span data-l="tr">İzinler</span><span data-l="en">Permissions</span></h2>
+        <table>
+          <thead><tr><th data-l="tr">İzin</th><th data-l="en">Permission</th><th data-l="tr">Ne zaman, neden</th><th data-l="en">When and why</th></tr></thead>
+          <tbody>
+            <tr><td data-l="tr">Bildirimler</td><td data-l="en">Notifications</td><td data-l="tr">Yalnızca günlük hatırlatmayı açarsan istenir. Hatırlatmalar telefonunda planlanır; sunucudan gönderilmez.</td><td data-l="en">Only if you turn on the daily reminder. Reminders are scheduled on your phone, not sent from a server.</td></tr>
+            <tr><td data-l="tr">Fotoğraf / galeri</td><td data-l="en">Photos / gallery</td><td data-l="tr">Yalnızca bitirdiğin bir eseri galerine kaydetmek istediğinde, kaydetmek için. Galerindeki fotoğraflar okunmaz.</td><td data-l="en">Only when you save a finished work to your gallery, to write that image. Your photos are never read.</td></tr>
+            <tr><td data-l="tr">İnternet bağlantısı</td><td data-l="en">Internet access</td><td data-l="tr">Android’de normal bir bağlantı iznidir; mağaza sayfasını açma gibi bağlantı işlemlerinde kullanılabilir. Oyun ilerlemesi bu bağlantıyla sunucuya gönderilmez.</td><td data-l="en">This is a normal Android permission and may be used for actions such as opening the store page. Gameplay progress is not sent to a server through it.</td></tr>
+            <tr><td data-l="tr">Titreşim</td><td data-l="en">Vibration</td><td data-l="tr">Boyama sırasında dokunsal geri bildirim sağlar; Android’de ayrıca açılan hassas bir izin değildir ve uygulama ayarından kapatılabilir.</td><td data-l="en">Provides haptic feedback while painting. It is not a sensitive runtime permission on Android and can be turned off in app settings.</td></tr>
+          </tbody>
+        </table>
+        <p data-l="tr">Uygulama kamera, mikrofon, rehber veya konum verisine ihtiyaç duymaz. Galeri izni yalnızca “Kaydet” seçtiğinde istenir. Bildirim iznini reddedebilir veya daha sonra cihaz ayarlarından değiştirebilirsin.</p>
+        <p data-l="en">The app does not need camera, microphone, contacts or location data. Photo-library permission is requested only when you choose “Save”. You can deny notification permission or change it later in device settings.</p>
+      </section>
+
+      <section id="paylasim" style="--c:var(--violet)">
+        <h2><span class="n">5</span><span data-l="tr">Paylaşım ve üçüncü taraflar</span><span data-l="en">Sharing and third parties</span></h2>
+        <p data-l="tr">Paylaş özelliğini seçersen uygulama bitirdiğin eserin görselini paylaşım menüsüne verir; hangi uygulamaya veya kişiye göndereceğine sen karar verirsin. Görseli alan uygulamanın veri işlemesi kendi politikasına tabidir. Galeriye kaydetme işlemi cihazındaki medya kitaplığına yapılır. Virelonsoft bu seçimlerden sonra görseli almaz. Reklamlı sürümde reklam sağlayıcısı, yukarıda açıklanan reklam verilerini alabilir. E-posta ile bize ulaşırsan e-posta içeriğini talebini yanıtlamak için işleriz; e-posta sağlayıcısının kuralları da geçerlidir.</p>
+        <p data-l="en">If you choose Share, the app passes an image of your completed work to the system sharing menu; you choose the destination app or person. The receiving app handles the image under its own policy. Saving writes the image to your device’s media library. Virelonsoft does not receive the image after these actions. In an ad-supported release, the ad provider may receive the advertising data described above. If you email us, we use the message to respond to your request; your email provider’s practices also apply.</p>
+      </section>
+
+      <section id="cocuk" style="--c:var(--amber)">
+        <h2><span class="n">6</span><span data-l="tr">Çocuklar</span><span data-l="en">Children</span></h2>
+        <p data-l="tr">Uygulama hesap açtırmaz ve çocuklardan ad, e-posta ya da profil bilgisi istemez. Bir ebeveyn veya veli, çocuğunun bize e-posta yoluyla kişisel bilgi gönderdiğini düşünüyorsa aşağıdaki adresten bizimle iletişime geçebilir; mesajı inceleyip uygun işlemi yaparız.</p>
+        <p data-l="en">The app does not require an account or ask children for a name, email address or profile. If a parent or guardian believes a child has sent us personal information by email, they can contact us below; we will review the message and take appropriate action.</p>
+      </section>
+
+      <section id="haklar" style="--c:var(--jade)">
+        <h2><span class="n">7</span><span data-l="tr">Hakların</span><span data-l="en">Your rights</span></h2>
+        <p data-l="tr">Uygulanabilir veri koruma mevzuatına göre kişisel verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme veya silme isteme ve kanunda belirtilen diğer haklarını kullanma imkânın olabilir. KVKK kapsamındaki başvuru ve hakların hakkında <a href="https://www.kvkk.gov.tr/Icerik/2036/Ilgili-Kisinin-Haklari" target="_blank" rel="noopener noreferrer">Kişisel Verileri Koruma Kurumu’nun açıklamasını</a> inceleyebilirsin. Uygulamadaki yerel ilerleme kayıtlarını aşağıdaki ayarlardan silebilirsin:</p>
+        <p data-l="en">Depending on applicable data-protection law, you may have rights to learn whether personal data is processed, request information, correction or deletion, and exercise other statutory rights. See the <a href="https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en" target="_blank" rel="noopener noreferrer">European Commission’s GDPR rights overview</a> for EU rights. You can delete the game progress stored by the app as follows:</p>
+        <ul class="list" style="--c:var(--jade)">
+          <li data-l="tr">İlerlemeni sil: Ayarlar → Tüm ilerlemeyi sıfırla, ya da uygulamayı kaldır.</li>
+          <li data-l="en">Delete progress: Settings → Reset all progress, or uninstall the app.</li>
+        </ul>
+        <p data-l="tr">Diğer taleplerin için kimliğini ve talebini güvenli biçimde doğrulamamıza yetecek bilgiyi paylaşarak e-posta gönder. Başvurunu, geçerli mevzuattaki usul ve süreler içinde yanıtlarız. Türkiye’de ilgili mevzuat uyarınca Kişisel Verileri Koruma Kurumu’na başvuru veya şikâyet hakların saklıdır.</p>
+        <p data-l="en">For other requests, email us with enough information for us to verify and understand your request safely. We will respond under the procedures and time limits required by applicable law. You may also contact your local data-protection authority where the law allows.</p>
+      </section>
+
+      <section id="guvenlik" style="--c:var(--ruby)">
+        <h2><span class="n">8</span><span data-l="tr">Güvenlik ve saklama süresi</span><span data-l="en">Security and retention</span></h2>
+        <p data-l="tr">Oyun kayıtları cihazın uygulamaya özel depolamasında kalır ve sıfırlanana, uygulama verisi temizlenene veya uygulama kaldırılana kadar saklanır. Uygulama, cihaz ve uygulama mağazası hesaplarının yedekleme/senkronizasyon davranışını kontrol etmez. Hatırlatma açıksa bildirimler cihazda zamanlanır; kapattığında uygulama planlanmış hatırlatmaları iptal eder. E-posta yazışmaları talebi yanıtlamak ve gerekli takibi yapmak için gereken süre boyunca tutulur; yasal saklama yükümlülükleri saklıdır. Uygulama içi kayıtlar için uçtan uca şifreleme veya bulut yedeklemesi vaat edilmez.</p>
+        <p data-l="en">Gameplay records remain in the app-specific storage on your device until you reset them, clear app data or uninstall the app. The app does not control backup or sync behavior of device and app-store accounts. If reminders are enabled, notifications are scheduled on your device; turning them off cancels scheduled reminders. Email correspondence is kept as long as needed to answer and follow up on your request, subject to legal retention duties. No end-to-end encryption or cloud backup is promised for in-app records.</p>
+      </section>
+
+      <section id="degisiklik" style="--c:var(--sky)">
+        <h2><span class="n">9</span><span data-l="tr">Bu politikadaki değişiklikler</span><span data-l="en">Changes to this policy</span></h2>
+        <p data-l="tr">Uygulamaya yeni bir özellik ya da hizmet eklediğimizde bu sayfayı güncelleyebiliriz. Güncel sürüm her zaman bu adreste yayımlanır ve en üstteki yürürlük tarihi değişir. Önemli değişikliklerde uygulama içinde de bilgilendiririz.</p>
+        <p data-l="en">We may update this page when we add features or services. The current version is always published here with a new effective date at the top. For significant changes we will also let you know in the app.</p>
+      </section>
+
+      <section id="iletisim" style="--c:var(--gold)">
+        <h2><span class="n">10</span><span data-l="tr">İletişim</span><span data-l="en">Contact</span></h2>
+        <div class="contact">
+          <div>
+            <b>Virelonsoft · Bahçe 3D</b>
+            <span data-l="tr">Gizlilikle ilgili her soru, talep veya şikâyet için:</span>
+            <span data-l="en">For any privacy question, request or complaint:</span><br>
+            <a href="mailto:muhammetatmaca79@gmail.com">muhammetatmaca79@gmail.com</a>
+          </div>
+          <a class="btn" href="mailto:muhammetatmaca79@gmail.com?subject=Paint%20Garden%20-%20Gizlilik%20%2F%20Privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span data-l="tr">E-posta gönder</span><span data-l="en">Send email</span>
+          </a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="strip" aria-hidden="true">
+    <i style="background:var(--ruby)"></i><i style="background:var(--gold)"></i><i style="background:var(--jade)"></i><i style="background:var(--teal)"></i><i style="background:var(--sky)"></i><i style="background:var(--cobalt)"></i><i style="background:var(--violet)"></i>
+  </div>
+  © 2026 Virelonsoft · Bahçe 3D / Paint Garden ·
+  <span data-l="tr">Son güncelleme: 30 Kasım 2026</span><span data-l="en">Last updated: 30 November 2026</span>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('.lang button');
+  function set(l){
+    root.lang = l;
+    document.title = l === 'en' ? 'Privacy Policy · Bahçe 3D (Paint Garden)' : 'Gizlilik Politikası · Bahçe 3D';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    try { localStorage.setItem('paintgarden-privacy-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('paintgarden-privacy-lang'); } catch (e) {}
+  var q = new URLSearchParams(location.search).get('lang');
+  var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+  set(q === 'en' || q === 'tr' ? q : saved || (nav === 'tr' ? 'tr' : 'en'));
+  btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.set); }); });
+
+  // İçindekiler: görünen bölümü vurgula
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('article section').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
