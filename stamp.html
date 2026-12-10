@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="tr" data-theme="washi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gizlilik Politikası · Bugünün Pulu | VirelonSoft</title>
+  <meta name="description" content="Bugünün Pulu / Today's Stamp / 今日のスタンプ — VirelonSoft Gizlilik Politikası (Privacy Policy)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF9F4;
+      --paper: #FCFBF7;
+      --paper-raised: #F4EFE4;
+      --border: #E6DFD1;
+      --ink: #2A2724;
+      --ink-sec: #6A635A;
+      --ink-muted: #9E968A;
+      --hanko: #B8332A;
+      --hanko-bg: #B83B2E;
+      --hanko-soft: rgba(184, 51, 42, 0.09);
+      --sand: #F3EBD8;
+      --shadow: 0 14px 36px rgba(58, 50, 38, 0.07);
+    }
+
+    [data-theme="sumi"] {
+      --bg: #171614;
+      --paper: #201E1B;
+      --paper-raised: #292622;
+      --border: #36322B;
+      --ink: #ECE6DC;
+      --ink-sec: #ABA396;
+      --ink-muted: #746D63;
+      --hanko: #D44D42;
+      --hanko-bg: #26221E;
+      --hanko-soft: rgba(212, 77, 66, 0.14);
+      --sand: #342F27;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Sticky Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .hanko-seal {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--hanko);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: var(--hanko);
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 17px;
+      background: var(--hanko-soft);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-sec);
+      display: block;
+      margin-top: -2px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      background: var(--paper);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-sec);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--ink-sec); }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      background: var(--hanko-bg);
+      color: #FAF6EE;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 24px 68px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 238, 0.85);
+      margin-bottom: 14px;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FAF6EE;
+    }
+    .hero h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .hero-lead {
+      max-width: 620px;
+      font-size: 16px;
+      color: rgba(250, 246, 238, 0.9);
+      line-height: 1.65;
+    }
+    .hero-meta {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(250, 246, 238, 0.14);
+      border: 1px solid rgba(250, 246, 238, 0.24);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #FAF6EE;
+    }
+
+    /* Decorative Stamp Card on Hero */
+    .hero-stamp {
+      width: 148px;
+      height: 172px;
+      background: #FAF6EE;
+      color: #2A2724;
+      padding: 12px;
+      border-radius: 4px;
+      transform: rotate(3.5deg);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.26);
+      outline: 5px dotted var(--hanko-bg);
+      outline-offset: -2.5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-stamp-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #DDD4C3;
+      border-radius: 2px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .hero-stamp-kanji {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2.5px solid #B8332A;
+      color: #B8332A;
+      display: grid;
+      place-items: center;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .hero-stamp-label {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #5C5449;
+      letter-spacing: 0.08em;
+    }
+    .hero-stamp-date {
+      font-size: 10px;
+      color: #9A9082;
+      letter-spacing: 0.06em;
+    }
+
+    /* Quick Highlights Strip */
+    .summary-strip {
+      max-width: 1080px;
+      margin: -28px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .summary-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--hanko);
+    }
+    .summary-card h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .summary-card p {
+      font-size: 13.5px;
+      color: var(--ink-sec);
+      line-height: 1.55;
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1080px;
+      margin: 44px auto 84px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Sticky TOC */
+    .toc {
+      position: sticky;
+      top: 86px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .toc-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--ink-sec);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .toc a:hover {
+      background: var(--paper-raised);
+      color: var(--ink);
+    }
+
+    /* Document Sections */
+    .doc {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .section-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 88px;
+    }
+    .section-num {
+      display: inline-block;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--hanko);
+      background: var(--hanko-soft);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+    .section-card h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .section-card p {
+      font-size: 14.8px;
+      color: var(--ink-sec);
+      margin-bottom: 12px;
+    }
+    .section-card p:last-child { margin-bottom: 0; }
+    .section-card ul {
+      margin: 10px 0 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .section-card li {
+      font-size: 14.5px;
+      color: var(--ink-sec);
+    }
+    .section-card li strong { color: var(--ink); }
+
+    .callout {
+      margin-top: 14px;
+      padding: 15px 18px;
+      border-radius: 8px;
+      background: var(--paper-raised);
+      border-left: 3px solid var(--hanko);
+      font-size: 13.8px;
+      color: var(--ink);
+    }
+    .inline-link {
+      color: var(--hanko);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Contact Card */
+    .contact-box {
+      margin-top: 16px;
+      padding: 20px 22px;
+      border-radius: 8px;
+      background: var(--paper-raised);
+      border: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .contact-info strong {
+      display: block;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .contact-info span {
+      font-size: 14px;
+      color: var(--ink-sec);
+    }
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: opacity 0.16s ease, transform 0.14s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px 48px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    footer strong { color: var(--ink-sec); }
+
+    @media (max-width: 900px) {
+      .summary-strip { grid-template-columns: 1fr; margin-top: -18px; }
+      .main-wrap { grid-template-columns: 1fr; gap: 24px; }
+      .toc { position: static; }
+      .hero-inner { grid-template-columns: 1fr; padding: 48px 20px 56px; }
+      .hero-stamp { display: none; }
+      .section-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="hanko-seal">印</div>
+        <div>
+          <span class="brand-title" data-i18n="brandApp">Bugünün Pulu</span>
+          <span class="brand-sub">VirelonSoft · Privacy Policy</span>
+        </div>
+      </a>
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ja">日本語</button>
+        </div>
+        <button class="theme-btn" id="themeToggle" type="button">
+          <span id="themeIcon">☾</span>
+          <span id="themeLabel" data-i18n="themeSwitch">Sumi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero" id="top">
+    <svg class="hero-pattern" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <pattern id="washiStampPat" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+          <rect x="20" y="16" width="66" height="76" rx="3" fill="none" stroke="rgba(255,248,236,0.1)" stroke-width="2.6" stroke-dasharray="5 4" />
+          <rect x="30" y="26" width="46" height="56" rx="1.5" fill="none" stroke="rgba(255,248,236,0.08)" stroke-width="1.3" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#washiStampPat)" />
+    </svg>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          <span>VIRELONSOFT</span>
+        </div>
+        <h1 data-i18n="heroTitle">Gizlilik Politikası</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Fotoğraflarınız ve anılarınız yalnızca kendi cihazınızda kalır. Bu sayfa; Bugünün Pulu (Today's Stamp / 今日のスタンプ) uygulamasında verilerin nasıl işlendiğini, uygulama içi reklamları ve haklarınızı açıkça anlatır.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill" data-i18n="metaUpdated">Son güncelleme: 10 Aralık 2026</span>
+          <span class="meta-pill" data-i18n="metaCompany">Geliştirici: VirelonSoft</span>
+          <span class="meta-pill" data-i18n="metaAds">Reklam İçerir (Ad-Supported)</span>
+        </div>
+      </div>
+
+      <div class="hero-stamp" aria-hidden="true">
+        <div class="hero-stamp-inner">
+          <div class="hero-stamp-kanji">守</div>
+          <div class="hero-stamp-label">VIRELONSOFT</div>
+          <div class="hero-stamp-date">2026.12.10</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Quick Summary Cards -->
+  <section class="summary-strip">
+    <div class="summary-card">
+      <span class="summary-badge" data-i18n="sum1Tag">YEREL DEPOLAMA</span>
+      <h3 data-i18n="sum1Title">Fotoğraflar cihazınızda kalır</h3>
+      <p data-i18n="sum1Desc">Kestiğiniz pullar, notlarınız ve tarih kayıtlarınız sunucularımıza yüklenmez; yalnızca telefonunuzun yerel hafızasında saklanır.</p>
+    </div>
+    <div class="summary-card">
+      <span class="summary-badge" data-i18n="sum2Tag">REKLAM &amp; İZİN</span>
+      <h3 data-i18n="sum2Title">Şeffaf reklam desteği</h3>
+      <p data-i18n="sum2Desc">Uygulamayı ücretsiz tutmak için üçüncü taraf reklam ağları (Google AdMob) kullanılır. Kişiselleştirmeyi dilediğiniz zaman kapatabilirsiniz.</p>
+    </div>
+    <div class="summary-card">
+      <span class="summary-badge" data-i18n="sum3Tag">TAM KONTROL</span>
+      <h3 data-i18n="sum3Title">Hesap zorunluluğu yok</h3>
+      <p data-i18n="sum3Desc">Kayıt olmanız gerekmez. Uygulamayı sildiğinizde cihazdaki tüm yerel anı verileriniz kalıcı olarak temizlenir.</p>
+    </div>
+  </section>
+
+  <!-- Main Content + TOC -->
+  <main class="main-wrap">
+    <aside class="toc">
+      <div class="toc-title" data-i18n="tocTitle">İçindekiler</div>
+      <ul>
+        <li><a href="#overview" data-i18n="nav1">1. Kapsam ve Sorumlu</a></li>
+        <li><a href="#local-data" data-i18n="nav2">2. Cihazda Saklanan Veriler</a></li>
+        <li><a href="#permissions" data-i18n="nav3">3. Cihaz İzinleri</a></li>
+        <li><a href="#advertising" data-i18n="nav4">4. Reklamlar ve Üçüncü Taraflar</a></li>
+        <li><a href="#rights" data-i18n="nav5">5. Haklarınız (KVKK / GDPR / APPI)</a></li>
+        <li><a href="#children" data-i18n="nav6">6. Çocukların Gizliliği</a></li>
+        <li><a href="#changes" data-i18n="nav7">7. Değişiklikler</a></li>
+        <li><a href="#contact" data-i18n="nav8">8. İletişim</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc">
+      <!-- 1. Overview -->
+      <section class="section-card" id="overview">
+        <span class="section-num">01</span>
+        <h2 data-i18n="s1Title">Kapsam ve Veri Sorumlusu</h2>
+        <p data-i18n="s1p1">
+          Bu Gizlilik Politikası, <strong>VirelonSoft</strong> tarafından geliştirilen ve yayınlanan <strong>Bugünün Pulu</strong> (<em>Today's Stamp / 今日のスタンプ</em>) mobil uygulamasının iOS ve Android sürümleri için geçerlidir.
+        </p>
+        <p data-i18n="s1p2">
+          Uygulamayı kullanarak bu politikada açıklanan yerel veri işleme ve uygulama içi reklam uygulamalarını kabul etmiş olursunuz. Herhangi bir üyelik, kullanıcı adı veya şifre oluşturmanız istenmez.
+        </p>
+      </section>
+
+      <!-- 2. Local Data -->
+      <section class="section-card" id="local-data">
+        <span class="section-num">02</span>
+        <h2 data-i18n="s2Title">Cihazda Saklanan Veriler</h2>
+        <p data-i18n="s2p1">
+          VirelonSoft, kişisel fotoğraf arşivinizi veya günlük notlarınızı kendi sunucularında toplamaz, yedeklemez veya satmaz. Uygulama içinde oluşturduğunuz aşağıdaki içerikler yalnızca cihazınızın yerel depolama alanında tutulur:
+        </p>
+        <ul>
+          <li data-i18n="s2l1"><strong>Fotoğraflar ve Pul Kadrajları:</strong> Seçtiğiniz veya çektiğiniz fotoğraflar, maske tipi, yakınlaştırma ve eğim ayarlarıyla cihazınızın uygulama klasöründe saklanır.</li>
+          <li data-i18n="s2l2"><strong>Anı Detayları:</strong> Tek cümlelik notlar, ruh hali ikonları, seçilen tarihler ve isteğe bağlı konum etiketleri yerel olarak kaydedilir.</li>
+          <li data-i18n="s2l3"><strong>Uygulama Tercihleri:</strong> Seçtiğiniz tema (Washi / Sumi), takvim görünümü (Ay / Hafta) ve dil ayarı cihazınızda tutulur.</li>
+        </ul>
+        <div class="callout" data-i18n="s2Callout">
+          <strong>Not:</strong> Kart paylaşımı ("Paylaş") özelliğini kullandığınızda oluşturulan PNG görüntüsü yalnızca sizin seçtiğiniz uygulama veya kişiye işletim sisteminin yerleşik paylaşım menüsü üzerinden iletilir.
+        </div>
+      </section>
+
+      <!-- 3. Permissions -->
+      <section class="section-card" id="permissions">
+        <span class="section-num">03</span>
+        <h2 data-i18n="s3Title">Kullanılan Cihaz İzinleri</h2>
+        <p data-i18n="s3p1">Uygulama yalnızca ilgili özelliği aktif olarak kullandığınızda aşağıdaki izinleri ister:</p>
+        <ul>
+          <li data-i18n="s3l1"><strong>Kamera:</strong> Anlık fotoğraf çekip pul olarak kesmek istediğinizde kullanılır.</li>
+          <li data-i18n="s3l2"><strong>Fotoğraf Galerisi:</strong> Mevcut bir fotoğrafınızı seçip pul oluşturmak için yalnızca seçtiğiniz görsele erişilir.</li>
+          <li data-i18n="s3l3"><strong>Konum (İsteğe Bağlı):</strong> Yalnızca "Konumum" butonuna bastığınızda semt/şehir adını otomatik doldurmak için kullanılır; arka planda konum takibi yapılmaz ve koordinatlar sunucularımıza gönderilmez.</li>
+        </ul>
+      </section>
+
+      <!-- 4. Advertising -->
+      <section class="section-card" id="advertising">
+        <span class="section-num">04</span>
+        <h2 data-i18n="s4Title">Reklamlar ve Üçüncü Taraf Hizmetler</h2>
+        <p data-i18n="s4p1">
+          Uygulamanın ücretsiz olarak sunulabilmesi için <strong>reklam içerir</strong>. Reklam gösterimi ve ölçümü amacıyla <strong>Google AdMob</strong> gibi üçüncü taraf reklam sağlayıcıları entegre edilebilir.
+        </p>
+        <p data-i18n="s4p2">Bu reklam ortakları, ilgili reklamları göstermek, sıklık sınırlaması yapmak ve dolandırıcılığı önlemek için aşağıdaki teknik verileri toplayabilir:</p>
+        <ul>
+          <li data-i18n="s4l1"><strong>Reklam Kimlikleri:</strong> iOS Reklamveren Kimliği (IDFA — yalnızca App Tracking Transparency onayınız varsa) ve Android Reklam Kimliği (AAID).</li>
+          <li data-i18n="s4l2"><strong>Cihaz ve Etkileşim Bilgileri:</strong> Cihaz modeli, işletim sistemi sürümü, yaklaşık konum (IP tabanlı), reklam gösterim/tıklama ve çökme tanı verileri.</li>
+        </ul>
+        <p data-i18n="s4p3">
+          Kişiselleştirilmiş reklamları dilediğiniz zaman kapatabilirsiniz:
+        </p>
+        <ul>
+          <li data-i18n="s4Opt1"><strong>iOS:</strong> Ayarlar &gt; Gizlilik ve Güvenlik &gt; Takip bölümünden uygulama iznini kapatın.</li>
+          <li data-i18n="s4Opt2"><strong>Android:</strong> Ayarlar &gt; Google &gt; Reklamlar bölümünden reklam kimliğini sıfırlayın veya silin.</li>
+          <li data-i18n="s4Opt3"><strong>Google Politikası:</strong> <a class="inline-link" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a></li>
+        </ul>
+      </section>
+
+      <!-- 5. User Rights -->
+      <section class="section-card" id="rights">
+        <span class="section-num">05</span>
+        <h2 data-i18n="s5Title">Veri Silme ve Yasal Haklarınız (KVKK / GDPR / CCPA / APPI)</h2>
+        <p data-i18n="s5p1">
+          Türkiye (KVKK), Avrupa Birliği (GDPR), Kaliforniya (CCPA) ve Japonya (APPI) kapsamındaki gizlilik haklarınıza saygı duyuyoruz.
+        </p>
+        <ul>
+          <li data-i18n="s5l1"><strong>Anında Silme:</strong> Herhangi bir pulu uygulama içinden tek dokunuşla silebilir veya uygulamayı cihazınızdan kaldırarak tüm yerel verileri kalıcı olarak yok edebilirsiniz.</li>
+          <li data-i18n="s5l2"><strong>Onay ve İtiraz:</strong> Reklam kişiselleştirme onayınızı cihaz ayarlarınızdan veya uygulama içi onay ekranından istediğiniz zaman geri çekebilirsiniz.</li>
+          <li data-i18n="s5l3"><strong>Bilgi Talebi:</strong> Veri uygulamalarımızla ilgili her türlü soru ve talep için bize doğrudan e-posta gönderebilirsiniz.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Children -->
+      <section class="section-card" id="children">
+        <span class="section-num">06</span>
+        <h2 data-i18n="s6Title">Çocukların Gizliliği</h2>
+        <p data-i18n="s6p1">
+          Uygulamamız 13 yaşın altındaki (veya ilgili ülkedeki dijital rıza yaşının altındaki) çocuklara yönelik değildir ve bilerek çocuklardan kişisel veri toplamayız. Bir çocuğun veri paylaştığını düşünüyorsanız lütfen bizimle iletişime geçin.
+        </p>
+      </section>
+
+      <!-- 7. Changes -->
+      <section class="section-card" id="changes">
+        <span class="section-num">07</span>
+        <h2 data-i18n="s7Title">Politika Güncellemeleri</h2>
+        <p data-i18n="s7p1">
+          Bu Gizlilik Politikası yasal gerekliliklere veya yeni uygulama özelliklerine bağlı olarak güncellenebilir. Güncel sürüm her zaman bu sayfada yayınlanır ve üst kısımdaki "Son güncelleme" tarihi yenilenir.
+        </p>
+      </section>
+
+      <!-- 8. Contact -->
+      <section class="section-card" id="contact">
+        <span class="section-num">08</span>
+        <h2 data-i18n="s8Title">İletişim</h2>
+        <p data-i18n="s8p1">
+          Gizlilik Politikamız, reklam tercihleri veya destek talepleriniz hakkında bizimle her zaman iletişime geçebilirsiniz:
+        </p>
+        <div class="contact-box">
+          <div class="contact-info">
+            <strong>VirelonSoft</strong>
+            <span>muhammetatmaca79@gmail.com</span>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:muhammetatmaca79@gmail.com?subject=Privacy%20Policy%20-%20VirelonSoft" data-i18n="btnEmail">E-posta Gönder</a>
+            <button class="btn btn-outline" id="copyEmailBtn" type="button" data-i18n="btnCopy">Adresi Kopyala</button>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 <strong>VirelonSoft</strong> · Bugünün Pulu / Today's Stamp / 今日のスタンプ</p>
+  </footer>
+
+  <script>
+    const I18N = {
+      tr: {
+        brandApp: 'Bugünün Pulu',
+        themeSwitch: 'Sumi',
+        themeSwitchLight: 'Washi',
+        heroTitle: 'Gizlilik Politikası',
+        heroLead: "Fotoğraflarınız ve anılarınız yalnızca kendi cihazınızda kalır. Bu sayfa; Bugünün Pulu (Today's Stamp / 今日のスタンプ) uygulamasında verilerin nasıl işlendiğini, uygulama içi reklamları ve haklarınızı açıkça anlatır.",
+        metaUpdated: 'Son güncelleme: 10 Aralık 2026',
+        metaCompany: 'Geliştirici: VirelonSoft',
+        metaAds: 'Reklam İçerir (Ad-Supported)',
+        sum1Tag: 'YEREL DEPOLAMA',
+        sum1Title: 'Fotoğraflar cihazınızda kalır',
+        sum1Desc: 'Kestiğiniz pullar, notlarınız ve tarih kayıtlarınız sunucularımıza yüklenmez; yalnızca telefonunuzun yerel hafızasında saklanır.',
+        sum2Tag: 'REKLAM & İZİN',
+        sum2Title: 'Şeffaf reklam desteği',
+        sum2Desc: 'Uygulamayı ücretsiz tutmak için üçüncü taraf reklam ağları (Google AdMob) kullanılır. Kişiselleştirmeyi dilediğiniz zaman kapatabilirsiniz.',
+        sum3Tag: 'TAM KONTROL',
+        sum3Title: 'Hesap zorunluluğu yok',
+        sum3Desc: 'Kayıt olmanız gerekmez. Uygulamayı sildiğinizde cihazdaki tüm yerel anı verileriniz kalıcı olarak temizlenir.',
+        tocTitle: 'İçindekiler',
+        nav1: '1. Kapsam ve Sorumlu',
+        nav2: '2. Cihazda Saklanan Veriler',
+        nav3: '3. Cihaz İzinleri',
+        nav4: '4. Reklamlar ve Üçüncü Taraflar',
+        nav5: '5. Haklarınız (KVKK / GDPR / APPI)',
+        nav6: '6. Çocukların Gizliliği',
+        nav7: '7. Değişiklikler',
+        nav8: '8. İletişim',
+        s1Title: 'Kapsam ve Veri Sorumlusu',
+        s1p1: "Bu Gizlilik Politikası, <strong>VirelonSoft</strong> tarafından geliştirilen ve yayınlanan <strong>Bugünün Pulu</strong> (<em>Today's Stamp / 今日のスタンプ</em>) mobil uygulamasının iOS ve Android sürümleri için geçerlidir.",
+        s1p2: 'Uygulamayı kullanarak bu politikada açıklanan yerel veri işleme ve uygulama içi reklam uygulamalarını kabul etmiş olursunuz. Herhangi bir üyelik, kullanıcı adı veya şifre oluşturmanız istenmez.',
+        s2Title: 'Cihazda Saklanan Veriler',
+        s2p1: 'VirelonSoft, kişisel fotoğraf arşivinizi veya günlük notlarınızı kendi sunucularında toplamaz, yedeklemez veya satmaz. Uygulama içinde oluşturduğunuz aşağıdaki içerikler yalnızca cihazınızın yerel depolama alanında tutulur:',
+        s2l1: '<strong>Fotoğraflar ve Pul Kadrajları:</strong> Seçtiğiniz veya çektiğiniz fotoğraflar, maske tipi, yakınlaştırma ve eğim ayarlarıyla cihazınızın uygulama klasöründe saklanır.',
+        s2l2: '<strong>Anı Detayları:</strong> Tek cümlelik notlar, ruh hali ikonları, seçilen tarihler ve isteğe bağlı konum etiketleri yerel olarak kaydedilir.',
+        s2l3: '<strong>Uygulama Tercihleri:</strong> Seçtiğiniz tema (Washi / Sumi), takvim görünümü (Ay / Hafta) ve dil ayarı cihazınızda tutulur.',
+        s2Callout: '<strong>Not:</strong> Kart paylaşımı ("Paylaş") özelliğini kullandığınızda oluşturulan PNG görüntüsü yalnızca sizin seçtiğiniz uygulama veya kişiye işletim sisteminin yerleşik paylaşım menüsü üzerinden iletilir.',
+        s3Title: 'Kullanılan Cihaz İzinleri',
+        s3p1: 'Uygulama yalnızca ilgili özelliği aktif olarak kullandığınızda aşağıdaki izinleri ister:',
+        s3l1: '<strong>Kamera:</strong> Anlık fotoğraf çekip pul olarak kesmek istediğinizde kullanılır.',
+        s3l2: '<strong>Fotoğraf Galerisi:</strong> Mevcut bir fotoğrafınızı seçip pul oluşturmak için yalnızca seçtiğiniz görsele erişilir.',
+        s3l3: '<strong>Konum (İsteğe Bağlı):</strong> Yalnızca "Konumum" butonuna bastığınızda semt/şehir adını otomatik doldurmak için kullanılır; arka planda konum takibi yapılmaz ve koordinatlar sunucularımıza gönderilmez.',
+        s4Title: 'Reklamlar ve Üçüncü Taraf Hizmetler',
+        s4p1: 'Uygulamanın ücretsiz olarak sunulabilmesi için <strong>reklam içerir</strong>. Reklam gösterimi ve ölçümü amacıyla <strong>Google AdMob</strong> gibi üçüncü taraf reklam sağlayıcıları entegre edilebilir.',
+        s4p2: 'Bu reklam ortakları, ilgili reklamları göstermek, sıklık sınırlaması yapmak ve dolandırıcılığı önlemek için aşağıdaki teknik verileri toplayabilir:',
+        s4l1: '<strong>Reklam Kimlikleri:</strong> iOS Reklamveren Kimliği (IDFA — yalnızca App Tracking Transparency onayınız varsa) ve Android Reklam Kimliği (AAID).',
+        s4l2: '<strong>Cihaz ve Etkileşim Bilgileri:</strong> Cihaz modeli, işletim sistemi sürümü, yaklaşık konum (IP tabanlı), reklam gösterim/tıklama ve çökme tanı verileri.',
+        s4p3: 'Kişiselleştirilmiş reklamları dilediğiniz zaman kapatabilirsiniz:',
+        s4Opt1: '<strong>iOS:</strong> Ayarlar &gt; Gizlilik ve Güvenlik &gt; Takip bölümünden uygulama iznini kapatın.',
+        s4Opt2: '<strong>Android:</strong> Ayarlar &gt; Google &gt; Reklamlar bölümünden reklam kimliğini sıfırlayın veya silin.',
+        s4Opt3: '<strong>Google Politikası:</strong> <a class="inline-link" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a>',
+        s5Title: 'Veri Silme ve Yasal Haklarınız (KVKK / GDPR / CCPA / APPI)',
+        s5p1: 'Türkiye (KVKK), Avrupa Birliği (GDPR), Kaliforniya (CCPA) ve Japonya (APPI) kapsamındaki gizlilik haklarınıza saygı duyuyoruz.',
+        s5l1: '<strong>Anında Silme:</strong> Herhangi bir pulu uygulama içinden tek dokunuşla silebilir veya uygulamayı cihazınızdan kaldırarak tüm yerel verileri kalıcı olarak yok edebilirsiniz.',
+        s5l2: '<strong>Onay ve İtiraz:</strong> Reklam kişiselleştirme onayınızı cihaz ayarlarınızdan veya uygulama içi onay ekranından istediğiniz zaman geri çekebilirsiniz.',
+        s5l3: '<strong>Bilgi Talebi:</strong> Veri uygulamalarımızla ilgili her türlü soru ve talep için bize doğrudan e-posta gönderebilirsiniz.',
+        s6Title: 'Çocukların Gizliliği',
+        s6p1: 'Uygulamamız 13 yaşın altındaki (veya ilgili ülkedeki dijital rıza yaşının altındaki) çocuklara yönelik değildir ve bilerek çocuklardan kişisel veri toplamayız. Bir çocuğun veri paylaştığını düşünüyorsanız lütfen bizimle iletişime geçin.',
+        s7Title: 'Politika Güncellemeleri',
+        s7p1: 'Bu Gizlilik Politikası yasal gerekliliklere veya yeni uygulama özelliklerine bağlı olarak güncellenebilir. Güncel sürüm her zaman bu sayfada yayınlanır ve üst kısımdaki "Son güncelleme" tarihi yenilenir.',
+        s8Title: 'İletişim',
+        s8p1: 'Gizlilik Politikamız, reklam tercihleri veya destek talepleriniz hakkında bizimle her zaman iletişime geçebilirsiniz:',
+        btnEmail: 'E-posta Gönder',
+        btnCopy: 'Adresi Kopyala',
+        copied: 'Kopyalandı ✓',
+      },
+      en: {
+        brandApp: "Today's Stamp",
+        themeSwitch: 'Sumi',
+        themeSwitchLight: 'Washi',
+        heroTitle: 'Privacy Policy',
+        heroLead: "Your photos and memories stay strictly on your own device. This page clearly explains how Today's Stamp (Bugünün Pulu / 今日のスタンプ) by VirelonSoft handles local data, in-app advertising, and your privacy rights.",
+        metaUpdated: 'Last updated: December 10, 2026',
+        metaCompany: 'Developer: VirelonSoft',
+        metaAds: 'Contains Ads (Ad-Supported)',
+        sum1Tag: 'ON-DEVICE STORAGE',
+        sum1Title: 'Photos stay on your phone',
+        sum1Desc: 'Your cut stamps, notes, and calendar entries are never uploaded to VirelonSoft servers; they are stored locally on your device.',
+        sum2Tag: 'ADS & CONSENT',
+        sum2Title: 'Transparent ad support',
+        sum2Desc: 'To keep the app free, third-party ad networks (such as Google AdMob) may serve ads. You can opt out of personalized ads anytime.',
+        sum3Tag: 'FULL CONTROL',
+        sum3Title: 'No account required',
+        sum3Desc: 'No sign-up or login is required. Deleting a stamp or uninstalling the app permanently removes all local app data.',
+        tocTitle: 'Contents',
+        nav1: '1. Scope & Controller',
+        nav2: '2. On-Device Data',
+        nav3: '3. Device Permissions',
+        nav4: '4. Advertising & Third Parties',
+        nav5: '5. Your Rights (GDPR / CCPA / APPI)',
+        nav6: "6. Children's Privacy",
+        nav7: '7. Policy Updates',
+        nav8: '8. Contact Us',
+        s1Title: 'Scope & Data Controller',
+        s1p1: "This Privacy Policy applies to the iOS and Android versions of <strong>Today's Stamp</strong> (<em>Bugünün Pulu / 今日のスタンプ</em>), developed and published by <strong>VirelonSoft</strong>.",
+        s1p2: 'By using the app, you agree to the local storage practices and advertising disclosures described here. We do not require account registration or collect personal profiles.',
+        s2Title: 'Data Stored Locally on Your Device',
+        s2p1: 'VirelonSoft does not upload, back up, or sell your personal photo library or journal entries. All content you create remains stored locally on your device:',
+        s2l1: '<strong>Photos & Stamp Crops:</strong> Photos you capture or pick, together with mask shape, zoom, and tilt settings, are saved in the app’s private local directory.',
+        s2l2: '<strong>Memory Details:</strong> One-line notes, mood icons, dates, and optional location labels are stored locally.',
+        s2l3: '<strong>Preferences:</strong> Theme choice (Washi / Sumi), calendar view (Month / Week), and language settings stay on your device.',
+        s2Callout: '<strong>Note:</strong> When you tap "Share", the exported PNG card is handed directly to your device’s native share sheet so only the recipient or app you choose receives it.',
+        s3Title: 'Device Permissions',
+        s3p1: 'The app requests permissions only when you actively trigger the corresponding feature:',
+        s3l1: '<strong>Camera:</strong> Used only when you take a photo to cut into a stamp.',
+        s3l2: '<strong>Photo Library:</strong> Used only to select an image you choose for a stamp.',
+        s3l3: '<strong>Location (Optional):</strong> Used only when you tap "Locate" to fill in a neighborhood or city name via reverse geocoding. We never track your location in the background.',
+        s4Title: 'Advertising & Third-Party Partners',
+        s4p1: 'This app <strong>contains advertisements</strong> to remain free to use. Third-party ad networks such as <strong>Google AdMob</strong> may be integrated to serve and measure ads.',
+        s4p2: 'These advertising partners may collect technical information to deliver relevant ads, cap frequency, and prevent fraud:',
+        s4l1: '<strong>Advertising Identifiers:</strong> Apple IDFA (only if you grant permission via App Tracking Transparency) and Google Advertising ID (AAID).',
+        s4l2: '<strong>Device & Diagnostics:</strong> Device model, OS version, approximate IP-based region, ad impressions/interactions, and crash diagnostics.',
+        s4p3: 'You can disable personalized advertising at any time:',
+        s4Opt1: '<strong>iOS:</strong> Go to Settings &gt; Privacy &amp; Security &gt; Tracking and disable tracking for the app.',
+        s4Opt2: '<strong>Android:</strong> Go to Settings &gt; Google &gt; Ads to reset or delete your Advertising ID.',
+        s4Opt3: '<strong>Google Ads Policy:</strong> <a class="inline-link" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a>',
+        s5Title: 'Data Deletion & Your Legal Rights (GDPR / CCPA / KVKK / APPI)',
+        s5p1: 'We respect your privacy rights under GDPR (EU), CCPA/CPRA (California), KVKK (Turkey), and APPI (Japan).',
+        s5l1: '<strong>Instant Deletion:</strong> Delete any individual stamp inside the app or uninstall the app to permanently remove all local data.',
+        s5l2: '<strong>Withdraw Consent:</strong> You may withdraw consent for personalized ads at any time via your device settings or in-app consent prompt.',
+        s5l3: '<strong>Inquiries:</strong> Contact us directly via email for any privacy-related requests.',
+        s6Title: "Children's Privacy",
+        s6p1: 'Our app is not directed to children under 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal data from children.',
+        s7Title: 'Changes to This Policy',
+        s7p1: 'We may update this Privacy Policy periodically to reflect legal or product changes. The latest version is always published on this page with the updated date shown above.',
+        s8Title: 'Contact Us',
+        s8p1: 'If you have any questions about this Privacy Policy, advertising practices, or support requests, please reach out:',
+        btnEmail: 'Send Email',
+        btnCopy: 'Copy Email',
+        copied: 'Copied ✓',
+      },
+      ja: {
+        brandApp: '今日のスタンプ',
+        themeSwitch: '墨',
+        themeSwitchLight: '和紙',
+        heroTitle: 'プライバシーポリシー',
+        heroLead: 'あなたの写真と思い出は、お使いの端末内だけに保存されます。本ページでは、VirelonSoft が提供する「今日のスタンプ」におけるデータの取り扱い、アプリ内広告、およびユーザーの権利について分かりやすく説明します。',
+        metaUpdated: '最終更新日：2026年12月10日',
+        metaCompany: '運営：VirelonSoft',
+        metaAds: '広告を含みます',
+        sum1Tag: '端末内保存',
+        sum1Title: '写真は端末内にのみ保存',
+        sum1Desc: '切り抜いたスタンプやひとことメモは当社のサーバーへ送信されず、お使いのスマートフォン内にのみ保存されます。',
+        sum2Tag: '広告について',
+        sum2Title: '透明性のある広告配信',
+        sum2Desc: 'アプリを無料で提供するため、Google AdMob 等の第三者広告配信サービスを利用する場合があります。設定からいつでも制限できます。',
+        sum3Tag: '安心設計',
+        sum3Title: 'アカウント登録不要',
+        sum3Desc: '会員登録やログインは不要です。アプリを削除すると端末内のローカルデータはすべて消去されます。',
+        tocTitle: '目次',
+        nav1: '1. 適用範囲と運営者',
+        nav2: '2. 端末内に保存されるデータ',
+        nav3: '3. 利用する端末権限',
+        nav4: '4. 広告配信と第三者サービス',
+        nav5: '5. ユーザーの権利（個人情報保護法・GDPR等）',
+        nav6: '6. お子様のプライバシー',
+        nav7: '7. ポリシーの改定',
+        nav8: '8. お問い合わせ',
+        s1Title: '適用範囲と運営者',
+        s1p1: '本プライバシーポリシーは、<strong>VirelonSoft</strong> が開発・提供するモバイルアプリ<strong>「今日のスタンプ」</strong>（iOS / Android）に適用されます。',
+        s1p2: '本アプリをご利用いただくことで、本ポリシーに記載されたローカル保存および広告配信の取り扱いに同意したものとみなされます。アカウント登録は不要です。',
+        s2Title: '端末内に保存されるデータ',
+        s2p1: 'VirelonSoft は、お客様の写真や日記メモを当社サーバーへ収集・保存・販売いたしません。以下のデータはお客様の端末内にのみ保存されます。',
+        s2l1: '<strong>写真とスタンプ設定：</strong> 選択・撮影した写真、スタンプ型、拡大・傾き設定はアプリ専用領域にローカル保存されます。',
+        s2l2: '<strong>思い出の記録：</strong> ひとことメモ、気分アイコン、日付、任意の場所名は端末内に保存されます。',
+        s2l3: '<strong>表示設定：</strong> 和紙／墨テーマ、月／週カレンダー表示、言語設定は端末内に保存されます。',
+        s2Callout: '<strong>補足：</strong>「共有」機能で書き出された画像（PNG）は、OS標準の共有メニューを通じてお客様が指定した宛先にのみ送信されます。',
+        s3Title: '利用する端末権限',
+        s3p1: '本アプリは、該当する機能をご利用になる場合にのみ以下の権限を要求します。',
+        s3l1: '<strong>カメラ：</strong> 写真を撮影してスタンプを作成する際にのみ使用します。',
+        s3l2: '<strong>写真ライブラリ：</strong> スタンプにする写真を選択する際にのみ使用します。',
+        s3l3: '<strong>位置情報（任意）：</strong>「現在地」ボタンを押した際に地域名を取得する目的でのみ使用します。バックグラウンド追跡は一切行いません。',
+        s4Title: '広告配信と第三者サービス',
+        s4p1: '本アプリは無料提供を維持するため<strong>広告を含みます</strong>。広告の配信・効果測定のため、<strong>Google AdMob</strong> 等の第三者広告事業者の SDK を利用する場合があります。',
+        s4p2: '広告配信事業者は、適切な広告表示や不正防止のために以下の技術情報を取得する場合があります。',
+        s4l1: '<strong>広告識別子：</strong> iOS の IDFA（App Tracking Transparency で許可された場合のみ）および Android 広告 ID（AAID）。',
+        s4l2: '<strong>端末・診断情報：</strong> 端末モデル、OSバージョン、IPベースのおおよその地域、広告の表示・クリック情報、クラッシュ診断データ。',
+        s4p3: 'パーソナライズ広告はいつでも無効にできます。',
+        s4Opt1: '<strong>iOS：</strong>「設定」&gt;「プライバシーとセキュリティ」&gt;「トラッキング」から許可をオフにしてください。',
+        s4Opt2: '<strong>Android：</strong>「設定」&gt;「Google」&gt;「広告」から広告IDのリセットまたは削除ができます。',
+        s4Opt3: '<strong>Google 広告ポリシー：</strong> <a class="inline-link" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a>',
+        s5Title: 'データ削除およびユーザーの権利',
+        s5p1: '当社は、日本の個人情報保護法（APPI）、EU の GDPR、米国カリフォルニア州の CCPA 等に基づくお客様の権利を尊重します。',
+        s5l1: '<strong>即時削除：</strong> アプリ内から個別のスタンプを削除でき、アプリをアンインストールすることで端末内のデータはすべて完全に削除されます。',
+        s5l2: '<strong>同意の撤回：</strong> パーソナライズ広告への同意は端末設定等からいつでも撤回できます。',
+        s5l3: '<strong>お問い合わせ：</strong> データの取り扱いに関するご質問は下記メールアドレスまでご連絡ください。',
+        s6Title: 'お子様のプライバシー',
+        s6p1: '本アプリは13歳未満のお子様を対象としておらず、意図的にお子様から個人情報を収集することはありません。',
+        s7Title: 'ポリシーの改定',
+        s7p1: '法令の変更や機能追加に伴い、本ポリシーを改定する場合があります。最新版は常に本ページにて公開されます。',
+        s8Title: 'お問い合わせ',
+        s8p1: '本プライバシーポリシーや広告、アプリに関するお問い合わせは以下までご連絡ください。',
+        btnEmail: 'メールを送る',
+        btnCopy: 'アドレスをコピー',
+        copied: 'コピーしました ✓',
+      },
+    };
+
+    let currentLang = 'tr';
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const copyBtn = document.getElementById('copyEmailBtn');
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : 'en';
+      htmlEl.lang = currentLang;
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
+      updateThemeLabel();
+    }
+
+    function updateThemeLabel() {
+      const isSumi = htmlEl.getAttribute('data-theme') === 'sumi';
+      const dict = I18N[currentLang];
+      themeIcon.textContent = isSumi ? '☀' : '☾';
+      themeLabel.textContent = isSumi ? dict.themeSwitchLight : dict.themeSwitch;
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    themeToggle.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'sumi' ? 'washi' : 'sumi';
+      htmlEl.setAttribute('data-theme', next);
+      updateThemeLabel();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('muhammetatmaca79@gmail.com');
+        const orig = I18N[currentLang].btnCopy;
+        copyBtn.textContent = I18N[currentLang].copied;
+        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+      } catch {
+        window.location.href = 'mailto:muhammetatmaca79@gmail.com';
+      }
+    });
+
+    // Auto-detect visitor browser language (ja / tr / en)
+    const navLang = (navigator.language || 'tr').toLowerCase();
+    if (navLang.startsWith('ja')) applyLang('ja');
+    else if (navLang.startsWith('tr')) applyLang('tr');
+    else applyLang('en');
+  </script>
+</body>
+</html>
